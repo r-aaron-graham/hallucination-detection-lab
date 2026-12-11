@@ -20,8 +20,9 @@ def test_benchmark_complete():
 
 
 
-def test_publish_metrics_to_ci_log():
+def test_publish_metrics_to_ci_log(capsys):
     import json
     report = run()
-    print("BENCHMARK_REPORT=" + json.dumps(report, sort_keys=True))
+    with capsys.disabled():
+        print("BENCHMARK_REPORT=" + json.dumps(report, sort_keys=True))
     assert report["dataset"] == "synthetic-development-v1"
