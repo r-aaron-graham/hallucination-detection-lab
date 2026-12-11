@@ -5,6 +5,28 @@ of answer tokens appearing in a source context and checks for a bracketed
 citation marker. It flags answers below a configurable overlap threshold or
 without a marker.
 
+## Evaluation pipeline and failure modes
+
+```mermaid
+flowchart TD
+    A[Source context] --> C[Lexical overlap]
+    B[Candidate answer] --> C
+    B --> D[Citation marker check]
+    C --> E{Threshold and marker pass?}
+    D --> E
+    E -->|Yes| F[Not flagged by heuristic]
+    E -->|No| G[Flag for inspection]
+```
+
+| Challenge case | Why the baseline is limited |
+| --- | --- |
+| Negation | Shared vocabulary can conceal contradictory meaning |
+| Fabricated citation | Marker syntax does not establish source validity |
+| Faithful paraphrase | Low overlap can penalize a correct answer |
+| Wrong numerical claim | Most surrounding words can still match |
+
+These are proposed adversarial evaluation categories, not measured results. Treat the detector as a low-cost screening baseline, not a factual verifier. A stronger evaluation would use claim-level entailment, source-ID validation and a separately labeled test set.
+
 ## Run the example
 
 From the repository root:
