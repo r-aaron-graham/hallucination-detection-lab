@@ -17,3 +17,11 @@ def test_benchmark_complete():
         assert sum(m[k] for k in ("tp", "fp", "tn", "fn")) == 10
         assert all(0 <= m[k] <= 1 for k in ("precision", "recall", "f1", "false_positive_rate"))
     assert report["results"]["polarity"]["metrics"]["recall"] >= report["results"]["lexical"]["metrics"]["recall"]
+
+
+
+def test_publish_metrics_to_ci_log():
+    import json
+    report = run()
+    print("BENCHMARK_REPORT=" + json.dumps(report, sort_keys=True))
+    assert report["dataset"] == "synthetic-development-v1"
