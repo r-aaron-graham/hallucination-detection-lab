@@ -2,18 +2,21 @@
 
 **Cognitive Infrastructure Labs | Evidence-grounded AI evaluation engineering**
 
-A dependency-light research prototype comparing five cumulative screening layers for cited AI responses. It preserves the original lexical baseline and adds source-ID, numerical, entity–quantity and constrained polarity checks.
+A dependency-light research prototype comparing seven screening methods for cited AI responses. It preserves the original lexical baseline and adds source-ID, numerical, entity–quantity constrained polarity, temporal state evidence and explicit causal/modal checks.
 
 ## Reviewer quick start
 
 - [Interactive dashboard source](docs/dashboard.html) — download the HTML and open it locally in a browser; GitHub's file viewer does not execute it.
 - [Measured benchmark evidence](reports/benchmark-results.json) — case-level outcomes and provenance.
-- [Verified CI execution](https://github.com/r-aaron-graham/hallucination-detection-lab/actions/runs/48856077002) — 40 tests passed at commit `fb03216`.
+- [Seven-method challenge evidence](reports/challenge-relations-results.json) — measured results and case-level classifications.
+- [Latest verified seven-method CI](https://github.com/r-aaron-graham/hallucination-detection-lab/actions/runs/48862453233) — 66 tests passed at commit `c24f2a6`.
+- [Original verified CI execution](https://github.com/r-aaron-graham/hallucination-detection-lab/actions/runs/48856077002) — 40 tests passed at commit `fb03216`.
 
 ```bash
 python -m pip install -c requirements.lock -r requirements-dev.txt
 python -m pytest -q
 python benchmark.py
+python benchmark.py --extended --relations --dataset datasets/challenge-v1.json
 ```
 
 ## Measured development benchmark
@@ -28,6 +31,20 @@ python benchmark.py
 
 These are measured results from **10 synthetic development fixtures**, six requiring flags and four requiring passes, at a shared threshold of 0.5. The final F1 improvement is 67.31 percentage points. All stages incorrectly flag a faithful paraphrase (25% false-positive rate). This is not an independent benchmark, general hallucination accuracy, or a production-readiness claim.
 
+## Measured challenge benchmark
+
+| Detector | Recall | F1 | False positives | False negatives |
+|---|---:|---:|---:|---:|
+| Lexical | 0% | 0% | 0 | 5 |
+| Source-aware | 0% | 0% | 0 | 5 |
+| Numerical | 0% | 0% | 0 | 5 |
+| Entity-aware | 20% | 33.33% | 0 | 4 |
+| Polarity | 20% | 33.33% | 0 | 4 |
+| State evidence | 60% | 75% | 0 | 2 |
+| Relations | 100% | 100% | 0 | 0 |
+
+Eight author-created challenge fixtures (five unsupported, three valid), threshold 0.5. The final detector matches all eight labels after targeted development on these cases; this is **not held-out accuracy**. Earlier failure evidence is retained in [initial challenge results](reports/challenge-results.json) and [six-method results](reports/challenge-extended-results.json).
+
 ## Architecture
 
 ```mermaid
@@ -41,7 +58,11 @@ flowchart TD
     C --> G
     D --> G
     E --> G
+    F --> J[Entity state and tense evidence]
+    J --> K[Explicit causal and modal matching]
     F --> G
+    J --> G
+    K --> G
     G --> H[Case outcomes and confusion matrices]
     H --> I[JSON evidence and dashboard]
 ```
@@ -53,6 +74,8 @@ flowchart TD
 | [numeric_screen.py](numeric_screen.py) | Literal numerical consistency | No unit conversion |
 | [entity_screen.py](entity_screen.py) | Narrow entity–quantity grammar | No general relation extraction |
 | [polarity_screen.py](polarity_screen.py) | Explicit negation and opposing states | No general semantic entailment |
+| [state_evidence_screen.py](state_evidence_screen.py) | Match recognized state and tense against cited evidence | Narrow grammar; no temporal reasoning |
+| [relation_screen.py](relation_screen.py) | Match explicit causal and modal sentences | May reject paraphrases; misses implicit causality |
 | [benchmark.py](benchmark.py) | Comparative metrics | Development fixtures only |
 
 ## Original baseline documentation
@@ -129,7 +152,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The tests exercise overlap, citation markers, and threshold decisions. The
+The tests exercise overlap, citation markers, threshold decisions, numerical and state checks, causal and modal claims, dataset validation and dashboard evidence consistency. The
 word-variation example has exactly 0.5 lexical overlap.
 
 ## Deployment verification
