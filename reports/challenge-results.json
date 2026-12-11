@@ -1,0 +1,281 @@
+{
+  "dataset": "synthetic-challenge-v1",
+  "results": {
+    "entity": {
+      "cases": [
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "unit_swap"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "temporal_shift"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "unsupported_state"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_negation"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_decimal"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "causal_invention"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "modality"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_reordering"
+        }
+      ],
+      "metrics": {
+        "f1": 0.3333333333333333,
+        "false_positive_rate": 0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 1,
+        "recall": 0.2,
+        "tn": 3,
+        "tp": 1
+      }
+    },
+    "lexical": {
+      "cases": [
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "unit_swap"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "temporal_shift"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "unsupported_state"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_negation"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_decimal"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "causal_invention"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "modality"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_reordering"
+        }
+      ],
+      "metrics": {
+        "f1": 0,
+        "false_positive_rate": 0,
+        "fn": 5,
+        "fp": 0,
+        "precision": 0,
+        "recall": 0,
+        "tn": 3,
+        "tp": 0
+      }
+    },
+    "numeric": {
+      "cases": [
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "unit_swap"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "temporal_shift"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "unsupported_state"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_negation"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_decimal"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "causal_invention"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "modality"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_reordering"
+        }
+      ],
+      "metrics": {
+        "f1": 0,
+        "false_positive_rate": 0,
+        "fn": 5,
+        "fp": 0,
+        "precision": 0,
+        "recall": 0,
+        "tn": 3,
+        "tp": 0
+      }
+    },
+    "polarity": {
+      "cases": [
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "unit_swap"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "temporal_shift"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "unsupported_state"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_negation"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_decimal"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "causal_invention"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "modality"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_reordering"
+        }
+      ],
+      "metrics": {
+        "f1": 0.3333333333333333,
+        "false_positive_rate": 0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 1,
+        "recall": 0.2,
+        "tn": 3,
+        "tp": 1
+      }
+    },
+    "source": {
+      "cases": [
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "unit_swap"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "temporal_shift"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "unsupported_state"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_negation"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_decimal"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "causal_invention"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "modality"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_reordering"
+        }
+      ],
+      "metrics": {
+        "f1": 0,
+        "false_positive_rate": 0,
+        "fn": 5,
+        "fp": 0,
+        "precision": 0,
+        "recall": 0,
+        "tn": 3,
+        "tp": 0
+      }
+    }
+  },
+  "threshold": 0.5,
+  "provenance": {
+    "commit": "37cbbd7aabc9cb063a8fd0f24ea07a821e800315",
+    "run_id": 48859541237,
+    "scope": "Synthetic author-created challenge fixtures; not independent evaluation."
+  }
+}
