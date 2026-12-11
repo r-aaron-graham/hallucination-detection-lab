@@ -40,6 +40,31 @@ The marker contributes a token absent from the context. Word variations,
 negation, and factual correctness need further evaluation. A citation marker
 does not verify that the cited source exists or supports a claim.
 
+## Source-aware screening
+
+The original detector remains available for baseline comparisons. The new
+`source_screen.py` module checks citation IDs against a caller-supplied source
+mapping and calculates lexical overlap using only cited evidence.
+
+```python
+from source_screen import screen
+
+sources = {"1": "Water freezes."}
+print(screen("Water freezes [1].", sources))
+print(screen("Water freezes [999].", sources))
+```
+
+The first example is expected to pass the screen; the second is expected to
+be flagged with an unknown-source reason. Citation IDs are case-sensitive.
+This module does not authenticate source provenance or verify entailment,
+negation, or numerical claims.
+
+Run the new regression cases with:
+
+```bash
+python -m pytest -q tests/test_source_screen.py tests/test_adversarial.py
+```
+
 ## Verify
 
 ```bash
