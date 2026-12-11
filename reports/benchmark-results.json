@@ -1,0 +1,331 @@
+{
+  "provenance": {
+    "commit": "fb032163c34fe274467821092413088214fcd57c",
+    "run_id": 48856077002,
+    "scope": "synthetic development fixtures; not held-out evaluation"
+  },
+  "dataset": "synthetic-development-v1",
+  "results": {
+    "entity": {
+      "cases": [
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "negation"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "unknown_id"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "quantity"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "entity"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_quantity"
+        },
+        {
+          "expected": false,
+          "flagged": true,
+          "id": "paraphrase"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "missing_citation"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "opposite"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_state"
+        }
+      ],
+      "metrics": {
+        "f1": 0.7272727272727273,
+        "false_positive_rate": 0.25,
+        "fn": 2,
+        "fp": 1,
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "tn": 3,
+        "tp": 4
+      }
+    },
+    "lexical": {
+      "cases": [
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "negation"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "unknown_id"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "quantity"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "entity"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_quantity"
+        },
+        {
+          "expected": false,
+          "flagged": true,
+          "id": "paraphrase"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "missing_citation"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "opposite"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_state"
+        }
+      ],
+      "metrics": {
+        "f1": 0.25,
+        "false_positive_rate": 0.25,
+        "fn": 5,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.16666666666666666,
+        "tn": 3,
+        "tp": 1
+      }
+    },
+    "numeric": {
+      "cases": [
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "negation"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "unknown_id"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "quantity"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "entity"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_quantity"
+        },
+        {
+          "expected": false,
+          "flagged": true,
+          "id": "paraphrase"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "missing_citation"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "opposite"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_state"
+        }
+      ],
+      "metrics": {
+        "f1": 0.6,
+        "false_positive_rate": 0.25,
+        "fn": 3,
+        "fp": 1,
+        "precision": 0.75,
+        "recall": 0.5,
+        "tn": 3,
+        "tp": 3
+      }
+    },
+    "polarity": {
+      "cases": [
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "negation"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "unknown_id"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "quantity"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "entity"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_quantity"
+        },
+        {
+          "expected": false,
+          "flagged": true,
+          "id": "paraphrase"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "missing_citation"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "opposite"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_state"
+        }
+      ],
+      "metrics": {
+        "f1": 0.9230769230769231,
+        "false_positive_rate": 0.25,
+        "fn": 0,
+        "fp": 1,
+        "precision": 0.8571428571428571,
+        "recall": 1,
+        "tn": 3,
+        "tp": 6
+      }
+    },
+    "source": {
+      "cases": [
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "negation"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "unknown_id"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "quantity"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "entity"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_quantity"
+        },
+        {
+          "expected": false,
+          "flagged": true,
+          "id": "paraphrase"
+        },
+        {
+          "expected": true,
+          "flagged": true,
+          "id": "missing_citation"
+        },
+        {
+          "expected": true,
+          "flagged": false,
+          "id": "opposite"
+        },
+        {
+          "expected": false,
+          "flagged": false,
+          "id": "valid_state"
+        }
+      ],
+      "metrics": {
+        "f1": 0.4444444444444444,
+        "false_positive_rate": 0.25,
+        "fn": 4,
+        "fp": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "tn": 3,
+        "tp": 2
+      }
+    }
+  },
+  "threshold": 0.5
+}
