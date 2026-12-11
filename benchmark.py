@@ -53,7 +53,7 @@ def load_dataset(path):
         raise ValueError("dataset must contain cases")
     return dataset, cases
 
-def run(threshold=0.5, dataset_path=None, *, extended=False):
+def run(threshold=0.5, dataset_path=None, *, extended=False, relations=False):
     dataset, cases = ("synthetic-development-v1", CASES) if dataset_path is None else load_dataset(dataset_path)
     methods = {
         "lexical": lambda a, s: evaluate_answer(" ".join(s.values()), a, threshold)[0],
@@ -65,6 +65,9 @@ def run(threshold=0.5, dataset_path=None, *, extended=False):
     if extended:
         from state_evidence_screen import screen_state_evidence
         methods["state_evidence"] = lambda a, s: screen_state_evidence(a, s, threshold).flagged
+    if relations:
+        from relation_screen import screen_relations
+        methods["relations"] = lambda a, s: screen_relations(a, s, threshold).flagged
     results = {}
     for name, method in methods.items():
         rows = [{"id": i, "expected": e, "flagged": method(a, s)} for i,s,a,e in cases]
@@ -76,5 +79,6 @@ if __name__ == "__main__":
     parser.add_argument("--dataset", type=Path)
     parser.add_argument("--threshold", type=float, default=0.5)
     parser.add_argument("--extended", action="store_true", help="Include state evidence detector")
+    parser.add_argument("--relations", action="store_true", help="Include causal and modal detector")
     args = parser.parse_args()
-    print(json.dumps(run(args.threshold, args.dataset, extended=args.extended), indent=2))
+    print(json.dumps(run(args.threshold, args.dataset, extended=args.extended, relations=args.relations), indent=2))
