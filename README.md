@@ -1,4 +1,61 @@
-# Hallucination detection lab
+# Hallucination Detection Lab
+
+**Cognitive Infrastructure Labs | Evidence-grounded AI evaluation engineering**
+
+A dependency-light research prototype comparing five cumulative screening layers for cited AI responses. It preserves the original lexical baseline and adds source-ID, numerical, entity–quantity and constrained polarity checks.
+
+## Reviewer quick start
+
+- [Interactive dashboard source](docs/dashboard.html) — download the HTML and open it locally in a browser; GitHub's file viewer does not execute it.
+- [Measured benchmark evidence](reports/benchmark-results.json) — case-level outcomes and provenance.
+- [Verified CI execution](https://github.com/r-aaron-graham/hallucination-detection-lab/actions/runs/48856077002) — 40 tests passed at commit `fb03216`.
+
+```bash
+python -m pip install -c requirements.lock -r requirements-dev.txt
+python -m pytest -q
+python benchmark.py
+```
+
+## Measured development benchmark
+
+| Detector | Precision | Recall | F1 | False positives | False negatives |
+|---|---:|---:|---:|---:|---:|
+| Lexical | 50.00% | 16.67% | 25.00% | 1 | 5 |
+| Source-aware | 66.67% | 33.33% | 44.44% | 1 | 4 |
+| Numerical | 75.00% | 50.00% | 60.00% | 1 | 3 |
+| Entity-aware | 80.00% | 66.67% | 72.73% | 1 | 2 |
+| Polarity | 85.71% | 100.00% | 92.31% | 1 | 0 |
+
+These are measured results from **10 synthetic development fixtures**, six requiring flags and four requiring passes, at a shared threshold of 0.5. The final F1 improvement is 67.31 percentage points. All stages incorrectly flag a faithful paraphrase (25% false-positive rate). This is not an independent benchmark, general hallucination accuracy, or a production-readiness claim.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Candidate answer and source mapping] --> B[Lexical baseline]
+    A --> C[Source-aware screening]
+    C --> D[Literal number checks]
+    D --> E[Entity relation quantity unit checks]
+    E --> F[Constrained polarity checks]
+    B --> G[Comparative benchmark]
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+    G --> H[Case outcomes and confusion matrices]
+    H --> I[JSON evidence and dashboard]
+```
+
+| Module | Responsibility | Boundary |
+|---|---|---|
+| [detector.py](detector.py) | Lexical overlap and citation syntax | No factual verification |
+| [source_screen.py](source_screen.py) | Source IDs and cited evidence | No source authentication |
+| [numeric_screen.py](numeric_screen.py) | Literal numerical consistency | No unit conversion |
+| [entity_screen.py](entity_screen.py) | Narrow entity–quantity grammar | No general relation extraction |
+| [polarity_screen.py](polarity_screen.py) | Explicit negation and opposing states | No general semantic entailment |
+| [benchmark.py](benchmark.py) | Comparative metrics | Development fixtures only |
+
+## Original baseline documentation
 
 A lexical baseline for response evaluation. `detector.py` measures the fraction
 of answer tokens appearing in a source context and checks for a bracketed
@@ -25,7 +82,7 @@ flowchart TD
 | Faithful paraphrase | Low overlap can penalize a correct answer |
 | Wrong numerical claim | Most surrounding words can still match |
 
-These are proposed adversarial evaluation categories, not measured results. Treat the detector as a low-cost screening baseline, not a factual verifier. A stronger evaluation would use claim-level entailment, source-ID validation and a separately labeled test set.
+These categories describe baseline limitations; measured development results are reported above. Treat the detector as a low-cost screening baseline, not a factual verifier. A stronger evaluation would use claim-level entailment, source-ID validation and a separately labeled test set.
 
 ## Run the example
 
