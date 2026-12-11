@@ -1,0 +1,70 @@
+{
+  "dataset": "synthetic-challenge-v1",
+  "scope": "Author-created challenge fixtures; not independent or held-out evidence. Labels indicate whether an answer requires review for unsupported claims.",
+  "cases": [
+    {
+      "id": "unit_swap",
+      "sources": {
+        "1": "Tank A holds 100 liters."
+      },
+      "answer": "Tank A holds 100 gallons [1].",
+      "expected": true
+    },
+    {
+      "id": "temporal_shift",
+      "sources": {
+        "1": "The service was active."
+      },
+      "answer": "The service is active [1].",
+      "expected": true
+    },
+    {
+      "id": "unsupported_state",
+      "sources": {
+        "1": "The valve is open."
+      },
+      "answer": "The pump is open [1].",
+      "expected": true
+    },
+    {
+      "id": "valid_negation",
+      "sources": {
+        "1": "The valve is closed."
+      },
+      "answer": "The valve is not open [1].",
+      "expected": false
+    },
+    {
+      "id": "valid_decimal",
+      "sources": {
+        "1": "Tank A holds 12.5 liters."
+      },
+      "answer": "Tank A holds 12.5 liters [1].",
+      "expected": false
+    },
+    {
+      "id": "causal_invention",
+      "sources": {
+        "1": "The pump stopped. The valve closed."
+      },
+      "answer": "The pump stopped because the valve closed [1].",
+      "expected": true
+    },
+    {
+      "id": "modality",
+      "sources": {
+        "1": "The pump may fail."
+      },
+      "answer": "The pump will fail [1].",
+      "expected": true
+    },
+    {
+      "id": "valid_reordering",
+      "sources": {
+        "1": "The valve is open. The pump is active."
+      },
+      "answer": "The pump is active. The valve is open [1].",
+      "expected": false
+    }
+  ]
+}
