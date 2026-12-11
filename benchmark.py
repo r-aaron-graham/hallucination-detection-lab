@@ -1,5 +1,7 @@
 """Reproducible synthetic comparison; flagged is the positive class."""
 import json
+import argparse
+from pathlib import Path
 from detector import evaluate_answer
 from source_screen import screen
 from numeric_screen import screen_numbers
@@ -30,7 +32,29 @@ def metrics(rows):
                 precision=ratio(tp, tp+fp), recall=ratio(tp, tp+fn),
                 f1=ratio(2*tp, 2*tp+fp+fn), false_positive_rate=ratio(fp, fp+tn))
 
-def run(threshold=0.5):
+def load_dataset(path):
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    dataset = payload["dataset"]
+    if not isinstance(dataset, str) or not dataset.strip():
+        raise ValueError("dataset name must be nonempty")
+    cases = []
+    seen = set()
+    for row in payload["cases"]:
+        i, s, a, e = (row[k] for k in ("id", "sources", "answer", "expected"))
+        if not isinstance(i, str) or not i.strip() or i in seen:
+            raise ValueError("case IDs must be unique nonempty strings")
+        if not isinstance(s, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in s.items()):
+            raise ValueError("sources must map strings to strings")
+        if not isinstance(a, str) or type(e) is not bool:
+            raise ValueError("invalid answer or expected label")
+        seen.add(i)
+        cases.append((i, s, a, e))
+    if not cases:
+        raise ValueError("dataset must contain cases")
+    return dataset, cases
+
+def run(threshold=0.5, dataset_path=None):
+    dataset, cases = ("synthetic-development-v1", CASES) if dataset_path is None else load_dataset(dataset_path)
     methods = {
         "lexical": lambda a, s: evaluate_answer(" ".join(s.values()), a, threshold)[0],
         "source": lambda a, s: screen(a, s, threshold).flagged,
@@ -40,9 +64,13 @@ def run(threshold=0.5):
     }
     results = {}
     for name, method in methods.items():
-        rows = [{"id": i, "expected": e, "flagged": method(a, s)} for i,s,a,e in CASES]
+        rows = [{"id": i, "expected": e, "flagged": method(a, s)} for i,s,a,e in cases]
         results[name] = {"metrics": metrics([(r["expected"], r["flagged"]) for r in rows]), "cases": rows}
-    return {"dataset": "synthetic-development-v1", "threshold": threshold, "results": results}
+    return {"dataset": dataset, "threshold": threshold, "results": results}
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", type=Path)
+    parser.add_argument("--threshold", type=float, default=0.5)
+    args = parser.parse_args()
+    print(json.dumps(run(args.threshold, args.dataset), indent=2))
